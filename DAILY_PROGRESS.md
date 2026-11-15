@@ -216,3 +216,9 @@ Reviewed the README, project brief, and progress log. EquityLens remains in the 
 - Fixed a validation gap where numeric conversion could round a fractional or tiny negative volume to a whole number. The validator checks textual and decimal volume values before conversion.
 - All 55 local tests passed. The new regression covers fractional and negative input as well as valid scientific notation for a whole number.
 - Recorded one focused commit, nine short of the daily target. Next is the beginner search walkthrough and historical source selection.
+
+## 2026-11-15
+
+- Stock search now accepts a full exchange and symbol ID such as `NSE:INFY`. The exact exchange must match, so a symbol on a different exchange cannot open the wrong company.
+- All 55 local tests passed. The dashboard test checks the existing name search, a pasted full ID with spaces and lowercase letters, and an ID with the wrong exchange.
+- One focused commit, nine short of today's target. Next is the beginner search walkthrough and historical source selection.

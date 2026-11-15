@@ -37,11 +37,11 @@ with st.sidebar:
     st.caption("A clearer view of the company behind the stock.")
     st.divider()
     st.subheader("Explore Indian stocks")
-    query = st.text_input("Search company, symbol or sector", key="search_query", placeholder="Try Infosys or banking")
+    query = st.text_input("Search company, symbol or sector", key="search_query", placeholder="Try NSE:INFY or banking")
     matches = search_instruments(query)
     selected = None
     if not matches:
-        st.info("No matching companies. Try another name, symbol or sector.")
+        st.info("No matching companies. Try a company name, symbol, sector or full ID such as NSE:INFY.")
     else:
         options = [i.key for i in matches]
         if st.session_state.instrument not in options:

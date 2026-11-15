@@ -45,6 +45,8 @@ INSTRUMENTS = (
 
 def search_instruments(query: str = "") -> tuple[Instrument, ...]:
     query = query.strip().casefold()
+    if ":" in query:
+        return tuple(i for i in INSTRUMENTS if i.key.casefold() == query)
     return tuple(i for i in INSTRUMENTS if query in f"{i.symbol} {i.name} {i.sector}".casefold())
 
 
