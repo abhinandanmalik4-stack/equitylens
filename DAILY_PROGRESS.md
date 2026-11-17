@@ -222,3 +222,9 @@ Reviewed the README, project brief, and progress log. EquityLens remains in the 
 - Stock search now accepts a full exchange and symbol ID such as `NSE:INFY`. The exact exchange must match, so a symbol on a different exchange cannot open the wrong company.
 - All 55 local tests passed. The dashboard test checks the existing name search, a pasted full ID with spaces and lowercase letters, and an ID with the wrong exchange.
 - One focused commit, nine short of today's target. Next is the beginner search walkthrough and historical source selection.
+
+## 2026-11-17
+
+- Added a beginner exercise tracing a full stock ID through the existing search function, with an interview question on why the exchange is part of the match.
+- Ran both examples in the project's Python and verified that the lowercase NSE ID returns `NSE:INFY` and the BSE ID returns no matches.
+- This documentation update is one commit, nine short of today's target. Next is the guided walkthrough and historical source selection.

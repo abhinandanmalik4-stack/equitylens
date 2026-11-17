@@ -73,6 +73,25 @@ print(matches)
 
 Predict the result, run it in a separate scratch file if desired, then explain the loop, condition and return. Both bank names should be returned. Our real search additionally checks symbols and sectors, and uses Instrument objects rather than plain strings. That is the next concept to learn; do not try to memorise it before this example makes sense.
 
+## Trace a full stock ID
+
+Try these calls from the same terminal. The list comprehension prints the `key` of each matching instrument.
+
+```powershell
+.\.venv\Scripts\python.exe -c "from equitylens.catalog import search_instruments; print([item.key for item in search_instruments('  nse:infy  ')]); print([item.key for item in search_instruments('BSE:INFY')])"
+```
+
+Predict both lines before you check the output.
+
+```text
+['NSE:INFY']
+[]
+```
+
+Open [`catalog.py`](../src/equitylens/catalog.py) and find `search_instruments`. `strip()` removes the spaces at the ends, and `casefold()` lets the function compare text without caring about capitalization. When the query contains `:`, the function compares it to each instrument's full `key`, which combines exchange and symbol. The demo catalogue includes `NSE:INFY`, so that query returns one match. `BSE:INFY` returns an empty tuple, which the print command displays as an empty list after collecting the keys.
+
+Interview practice: explain why matching just `INFY` in the full-ID branch could pick a stock on the wrong exchange. Then change the input to `Infosys` and explain which branch runs.
+
 ## Interview checkpoint
 
 Explain these without reading a script:
