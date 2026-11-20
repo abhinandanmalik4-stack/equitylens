@@ -63,7 +63,7 @@ def calendar_window(frame: pd.DataFrame, start, end) -> pd.DataFrame:
     frame = validate_history(frame)
     bounds = []
     for value in (start, end):
-        if isinstance(value, (int, float, bool)):
+        if pd.api.types.is_number(value) or isinstance(value, (bool, np.bool_)):
             raise ValueError("Select explicit calendar dates.")
         stamp = pd.Timestamp(value)
         if pd.isna(stamp) or stamp.tzinfo is not None or stamp != stamp.normalize():

@@ -228,3 +228,9 @@ Reviewed the README, project brief, and progress log. EquityLens remains in the 
 - Added a beginner exercise tracing a full stock ID through the existing search function, with an interview question on why the exchange is part of the match.
 - Ran both examples in the project's Python and verified that the lowercase NSE ID returns `NSE:INFY` and the BSE ID returns no matches.
 - This documentation update is one commit, nine short of today's target. Next is the guided walkthrough and historical source selection.
+
+## 2026-11-20
+
+- Reproduced a calendar-filter bug where NumPy integer zero became a 1970 date and returned an empty window. Numeric and boolean boundaries now raise the explicit-date validation error.
+- All 56 local automated tests passed, including regression coverage for NumPy integer, unsigned integer, float and boolean values in either boundary.
+- One focused commit, nine short of today's target. Next is the beginner walkthrough and historical source selection.

@@ -1,5 +1,6 @@
 import unittest
 
+import numpy as np
 import pandas as pd
 
 from equitylens.analytics import calendar_window, normalized_comparison, range_history, summarize
@@ -21,6 +22,13 @@ class AnalyticsTests(unittest.TestCase):
         for start, end in [("2026-01-03", "2026-01-01"), (1, 2), ("2026-01-01 12:00", "2026-01-03")]:
             with self.assertRaises(ValueError):
                 calendar_window(frame, start, end)
+
+    def test_calendar_rejects_numpy_numeric_boundaries(self):
+        for value in (np.int64(0), np.uint64(0), np.float64(0), np.bool_(False)):
+            for start, end in ((value, "2026-01-03"), ("2026-01-01", value)):
+                with self.subTest(start=start, end=end):
+                    with self.assertRaisesRegex(ValueError, "explicit calendar dates"):
+                        calendar_window(fixture(), start, end)
 
     def test_previous_session_not_range_start(self):
         full = fixture()
