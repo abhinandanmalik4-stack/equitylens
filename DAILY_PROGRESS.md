@@ -234,3 +234,14 @@ Reviewed the README, project brief, and progress log. EquityLens remains in the 
 - Reproduced a calendar-filter bug where NumPy integer zero became a 1970 date and returned an empty window. Numeric and boolean boundaries now raise the explicit-date validation error.
 - All 56 local automated tests passed, including regression coverage for NumPy integer, unsigned integer, float and boolean values in either boundary.
 - One focused commit, nine short of today's target. Next is the beginner walkthrough and historical source selection.
+
+## 2026-12-02
+
+### Completed
+- Checked the existing private repository and confirmed the local main branch is clean and synchronized with origin/main; there were no commits dated today before this maintenance update.
+- Updated README, the run-and-learn guide, and the project brief to match the latest recorded validation: 56 local tests passed on November 20.
+
+### Validation and limits
+- Cross-checked the test count and implemented-feature summary against this progress log and the existing project documentation.
+- Documentation-only change; no tests were run today. The 56-test result is the recorded November 20 run, not a new December 2 run.
+- Real market data, forecasts, research answers and deployment remain unimplemented.

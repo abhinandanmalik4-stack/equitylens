@@ -67,7 +67,7 @@ Use [Foundation practice](FOUNDATION_PRACTICE.md) for a 20-30 minute exercise on
 .venv\Scripts\python.exe -m pip check
 ```
 
-The current suite has 50 tests (November 2), checking OHLCV, instrument/history contracts, numeric limits, CSV limits/provenance, export roundtrips, calculations, calendar windows, historical statistics, file inspection, SQLite, app interactions and checked launch behavior. Streamlit may log a harmless missing-ScriptRunContext warning from the headless testing harness.
+The suite had 56 passing tests as of November 20, checking OHLCV, instrument/history contracts, numeric limits, CSV limits/provenance, export roundtrips, calculations, calendar windows, historical statistics, file inspection, SQLite, app interactions and checked launch behavior. Streamlit may log a harmless missing-ScriptRunContext warning from the headless testing harness. Check the daily progress log for later validation runs.
 
 GitHub Actions is configured for Python 3.13 on Windows and Linux. Local Windows test success is not evidence that the remote jobs passed: inspect the Actions tab after pushing. Headless app tests do not verify actual browser layout, pan/zoom gestures, hover rendering or mobile appearance; those still need visual review.
 
