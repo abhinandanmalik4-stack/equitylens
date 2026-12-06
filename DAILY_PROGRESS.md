@@ -245,3 +245,13 @@ Reviewed the README, project brief, and progress log. EquityLens remains in the 
 - Cross-checked the test count and implemented-feature summary against this progress log and the existing project documentation.
 - Documentation-only change; no tests were run today. The 56-test result is the recorded November 20 run, not a new December 2 run.
 - Real market data, forecasts, research answers and deployment remain unimplemented.
+
+## 2026-12-06
+
+### Completed
+- Corrected the roadmap's stale current-status note: it showed the initial 19-test foundation even though the latest recorded result is 56 passing tests from November 20.
+- Kept the next learning step explicit: review the existing app with the student before selecting a historical data provider.
+
+### Validation and limits
+- Cross-checked the 56-test figure against the November 20 entry in this log.
+- Documentation-only update; no tests were run today. The roadmap plan itself still dates from October 26.
