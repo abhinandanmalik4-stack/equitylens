@@ -51,7 +51,10 @@ def search_instruments(query: str = "") -> tuple[Instrument, ...]:
 
 
 def get_instrument(key: str) -> Instrument:
+    if not isinstance(key, str):
+        raise ValueError("Instrument key must be text.")
+    normalized = key.strip().casefold()
     for instrument in INSTRUMENTS:
-        if instrument.key == key:
+        if instrument.key.casefold() == normalized:
             return instrument
     raise ValueError(f"Unsupported instrument: {key}")

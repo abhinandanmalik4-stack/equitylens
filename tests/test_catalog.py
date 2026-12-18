@@ -9,6 +9,13 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(len(search_instruments("BANKING")), 2)
         self.assertEqual(search_instruments("no such company"), ())
 
+    def test_lookup_normalizes_full_identity(self):
+        self.assertEqual(get_instrument("  nse:infy  ").key, "NSE:INFY")
+        with self.assertRaises(ValueError):
+            get_instrument(None)
+        with self.assertRaises(ValueError):
+            get_instrument("BSE:INFY")
+
     def test_unknown_identity_is_rejected(self):
         with self.assertRaises(ValueError):
             get_instrument("NASDAQ:TCS")

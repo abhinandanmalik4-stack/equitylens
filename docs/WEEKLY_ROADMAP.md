@@ -1,6 +1,6 @@
 # EquityLens - detailed eight-week roadmap
 
-Plan last updated: 2026-10-26 (Asia/Calcutta). Current implementation status was checked on 2026-12-06.
+Plan last updated: 2026-10-26 (Asia/Calcutta). Current implementation status was checked on 2026-12-18.
 
 ![Eight-week roadmap](assets/equitylens-eight-week-roadmap.png)
 
@@ -12,7 +12,7 @@ Plan last updated: 2026-10-26 (Asia/Calcutta). Current implementation status was
 - At the start of each task: understand the idea. Then implement, verify, and explain it in your own words.
 - Finish the milestone checks before advancing. Provider access, learning time, and evidence quality may extend the schedule.
 - Git commits follow logical useful changes. Ten commits is an aspiration, not a reason to manufacture or split changes.
-- Current implementation status (checked 2026-12-06): the local dashboard and CSV workflow are implemented; the latest recorded local validation passed 56 tests on November 20. Real market data, evaluated forecasts and cited company research remain planned. Next, review the existing app with the student before choosing a provider; implementation does not mean the learning milestones are complete.
+- Current implementation status (checked 2026-12-18): the local dashboard and CSV workflow are implemented; the latest local validation passed 58 tests on December 18. Real market data, evaluated forecasts and cited company research remain planned. Next, review the existing app with the student before choosing a provider; implementation does not mean the learning milestones are complete.
 
 ## Milestone overview
 

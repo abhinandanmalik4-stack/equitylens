@@ -45,6 +45,8 @@ For Python callers, `import_history` expects file bytes, an `Instrument`, nonemp
 .venv\Scripts\python.exe -m equitylens.inspect_data examples/DEMO_NSE_RELIANCE.csv --instrument NSE:RELIANCE --source "EquityLens invented example" --adjustment "Synthetic unadjusted" --demo
 ```
 
+The `--instrument` value accepts a full exchange and symbol ID such as `nse:reliance`; surrounding spaces and letter case are normalized. The exchange must still match the catalogue.
+
 The JSON report gives row count, date coverage, zero-volume count, largest calendar gap and dataset identity. A valid structure is not verified market data. Calendar gaps can include holidays/weekends and are not diagnosed as missing trading sessions. Invalid files return exit code 2.
 
 ## Storage and verification limits

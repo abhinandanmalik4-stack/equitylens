@@ -18,6 +18,15 @@ class WatchlistTests(unittest.TestCase):
             second.remove("NSE:INFY")
             self.assertEqual(first.items(), [])
 
+    def test_normalized_keys_share_one_entry(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store = Watchlist(Path(directory) / "watchlist.db")
+            store.add("  nse:infy  ")
+            store.add("NSE:INFY")
+            self.assertEqual(store.items(), ["NSE:INFY"])
+            store.remove(" nse:infy ")
+            self.assertEqual(store.items(), [])
+
     def test_unknown_or_injection_key_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             store = Watchlist(Path(directory) / "watchlist.db")

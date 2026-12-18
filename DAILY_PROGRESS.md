@@ -255,3 +255,10 @@ Reviewed the README, project brief, and progress log. EquityLens remains in the 
 ### Validation and limits
 - Cross-checked the 56-test figure against the November 20 entry in this log.
 - Documentation-only update; no tests were run today. The roadmap plan itself still dates from October 26.
+
+## 2026-12-18
+
+- Made full instrument IDs accept surrounding spaces and different letter case in lookup and the offline CSV inspector. The exchange must still match.
+- Watchlist saves canonical catalogue IDs, so pasted variants share one entry; removal accepts the same variations.
+- Updated the CSV guide and project status to explain the change.
+- All 58 local automated tests passed, including the new lookup and watchlist checks. One focused commit, nine short of the daily target.
