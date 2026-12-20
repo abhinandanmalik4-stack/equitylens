@@ -65,6 +65,13 @@ class CsvImportTests(unittest.TestCase):
                     self.load(CSV.replace(b"1000", volume))
         self.assertEqual(self.load(CSV.replace(b"1000", b"1e3")).frame.volume.iloc[0], 1000)
 
+    def test_volume_cannot_exceed_exact_browser_numeric_range(self):
+        for volume in (b"9007199254740992", b"9007199254740993"):
+            with self.subTest(volume=volume):
+                with self.assertRaisesRegex(ValueError, "exact numeric range"):
+                    self.load(CSV.replace(b"1000", volume))
+        self.assertEqual(self.load(CSV.replace(b"1000", b"9007199254740991")).frame.volume.iloc[0], 9007199254740991)
+
     def test_identity_mismatch_and_demo_marker_cannot_be_erased(self):
         tagged = CSV.decode().splitlines()
         raw = (tagged[0] + ",instrument,currency,is_demo\n" + "\n".join(row + ",NSE:RELIANCE,INR,True" for row in tagged[1:])).encode()

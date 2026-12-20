@@ -21,7 +21,7 @@ An invalid replacement clears the old chart. **Clear imported data** also remove
 - Optional columns: `instrument,currency,source,is_demo,adjustment`.
 - Headers are trimmed/case-normalized; duplicate and unknown columns are rejected.
 - Dates: YYYY-MM-DD, unique, increasing and no later than today's India date. No exchange holiday calendar is inferred.
-- Prices: positive, finite, consistent high/low. Volume: finite nonnegative whole numbers. Booleans are not prices or volumes.
+- Prices: positive, finite, consistent high/low. Volume: finite nonnegative whole numbers up to 9,007,199,254,740,991, the largest integer safely represented by browser numbers. Booleans are not prices or volumes.
 - Instrument/currency metadata, when supplied, must match the selection. Source, adjustment and demo metadata must be constant across rows.
 - `is_demo` accepts consistent True/False markers. A True file marker always keeps the history marked demo.
 - Bare OHLCV relies on the user's company/currency declaration; it cannot prove the file belongs to the selected company.

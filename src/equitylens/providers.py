@@ -12,6 +12,8 @@ import pandas as pd
 from equitylens.catalog import Instrument
 
 OHLCV = ("date", "open", "high", "low", "close", "volume")
+# Plotly/browser numbers must preserve whole-share counts exactly.
+MAX_SAFE_VOLUME = 2**53 - 1
 
 
 def validate_history(frame: pd.DataFrame) -> pd.DataFrame:
@@ -50,6 +52,10 @@ def validate_history(frame: pd.DataFrame) -> pd.DataFrame:
                         raise ValueError("Volume must be a nonnegative whole number.") from exc
                     if not exact.is_finite() or exact < 0 or exact != exact.to_integral_value():
                         raise ValueError("Volume must be a nonnegative whole number.")
+                    if exact > MAX_SAFE_VOLUME:
+                        raise ValueError("Volume exceeds the exact numeric range.")
+                elif isinstance(value, (int, float, np.integer, np.floating)) and value > MAX_SAFE_VOLUME:
+                    raise ValueError("Volume exceeds the exact numeric range.")
         data[column] = pd.to_numeric(data[column], errors="raise")
         if pd.api.types.is_complex_dtype(data[column]):
             raise ValueError(f"{column} must contain real numbers.")

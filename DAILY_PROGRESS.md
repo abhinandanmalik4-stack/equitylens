@@ -262,3 +262,9 @@ Reviewed the README, project brief, and progress log. EquityLens remains in the 
 - Watchlist saves canonical catalogue IDs, so pasted variants share one entry; removal accepts the same variations.
 - Updated the CSV guide and project status to explain the change.
 - All 58 local automated tests passed, including the new lookup and watchlist checks. One focused commit, nine short of the daily target.
+
+## 2026-12-20
+
+- Reject volumes above the largest safely represented browser integer before converting CSV values, preventing silent loss of whole-share precision in charts.
+- Added a boundary regression test and documented the limit. All 59 local tests passed.
+- One focused commit, nine short of the daily target. Next: guided review and selection of a licensed historical data provider.
