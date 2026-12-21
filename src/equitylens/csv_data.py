@@ -53,6 +53,16 @@ def import_history(raw: bytes, instrument: Instrument, source: str, adjustment: 
     for column in ("source", "adjustment", "is_demo"):
         if column in frame and frame[column].nunique(dropna=False) != 1:
             raise ValueError(f"CSV {column} must be consistent across all rows.")
+    # Preserve the meaning of declarations when reimporting labelled exports.
+    prefix = "User supplied (unverified): "
+    def source_label(value: str) -> str:
+        return value.strip().removeprefix(prefix)
+    for column, expected in (("source", source), ("adjustment", adjustment)):
+        if column in frame:
+            actual = frame[column].iloc[0].strip()
+            normalize = source_label if column == "source" else str.strip
+            if not normalize(actual) or normalize(actual) != normalize(expected):
+                raise ValueError(f"CSV {column} differs from your declaration. Enter the file's value.")
     if "is_demo" in frame:
         marker = frame.is_demo.iloc[0].strip().lower()
         if marker not in ("true", "false"):
@@ -65,6 +75,6 @@ def import_history(raw: bytes, instrument: Instrument, source: str, adjustment: 
     if frame.date.max().date() > today:
         raise ValueError("Historical observations cannot contain future dates in India time.")
     return PriceHistory(
-        instrument, frame, f"User supplied (unverified): {source.strip()}", is_demo,
+        instrument, frame, prefix + source_label(source), is_demo,
         frame.date.iloc[-1].date(), adjustment.strip(),
     )

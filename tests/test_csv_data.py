@@ -72,6 +72,16 @@ class CsvImportTests(unittest.TestCase):
                     self.load(CSV.replace(b"1000", volume))
         self.assertEqual(self.load(CSV.replace(b"1000", b"9007199254740991")).frame.volume.iloc[0], 9007199254740991)
 
+    def test_embedded_source_and_adjustment_must_match_declarations(self):
+        header, first, second = CSV.decode().splitlines()
+        raw = (header + ",source,adjustment\n" + first + ",My local file,Unadjusted\n"
+               + second + ",My local file,Unadjusted").encode()
+        self.assertEqual(self.load(raw).adjustment, "Unadjusted")
+        for changed in (raw.replace(b"My local file", b"Other source"),
+                        raw.replace(b"Unadjusted", b"Adjusted")):
+            with self.assertRaisesRegex(ValueError, "differs from your declaration"):
+                self.load(changed)
+
     def test_identity_mismatch_and_demo_marker_cannot_be_erased(self):
         tagged = CSV.decode().splitlines()
         raw = (tagged[0] + ",instrument,currency,is_demo\n" + "\n".join(row + ",NSE:RELIANCE,INR,True" for row in tagged[1:])).encode()

@@ -6,7 +6,7 @@ Updated 2026-10-27. This feature reads files the user is allowed to use. It does
 
 1. Launch the app using RUN_AND_LEARN.md and select Reliance Industries.
 2. Select **CSV upload** in the sidebar, then choose `examples/DEMO_NSE_RELIANCE.csv`.
-3. Enter `EquityLens invented example` as the source, select an adjustment declaration and leave the demo checkbox selected.
+3. Enter `EquityLens invented example` as the source and `Synthetic unadjusted` as the adjustment policy. Leave the demo checkbox selected.
 4. Click **Validate and load CSV**. Inspect the source, demo notice, last date and dataset identifier.
 5. Toggle **Choose calendar dates** or **Show historical return periods**. One-row windows have no range return; empty windows display no chart.
 6. Download the labelled CSV. Source, identity, currency, demo flag and adjustment remain attached. An embedded True demo marker cannot be erased by unchecking the form box.
@@ -22,7 +22,7 @@ An invalid replacement clears the old chart. **Clear imported data** also remove
 - Headers are trimmed/case-normalized; duplicate and unknown columns are rejected.
 - Dates: YYYY-MM-DD, unique, increasing and no later than today's India date. No exchange holiday calendar is inferred.
 - Prices: positive, finite, consistent high/low. Volume: finite nonnegative whole numbers up to 9,007,199,254,740,991, the largest integer safely represented by browser numbers. Booleans are not prices or volumes.
-- Instrument/currency metadata, when supplied, must match the selection. Source, adjustment and demo metadata must be constant across rows.
+- Instrument/currency metadata, when supplied, must match the selection. Source, adjustment and demo metadata must be constant across rows. When source or adjustment is included, enter the same value in the form or CLI. The unverified source prefix on exported files is accepted.
 - `is_demo` accepts consistent True/False markers. A True file marker always keeps the history marked demo.
 - Bare OHLCV relies on the user's company/currency declaration; it cannot prove the file belongs to the selected company.
 - Source and adjustment entries are declarations, not verified facts. Non-demo uploads still explicitly say **unverified**.

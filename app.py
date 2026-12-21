@@ -100,7 +100,7 @@ with st.sidebar:
         with st.form(f"import:{selected}"):
             uploaded = st.file_uploader("Daily OHLCV CSV (up to 2 MiB)", type="csv", max_upload_size=2, key=f"upload:{selected}")
             source = st.text_input("Data source or original download URL", max_chars=200, key=f"source:{selected}")
-            adjustment = st.selectbox("Price adjustment policy", ["Unknown", "Unadjusted", "Adjusted OHLC consistently"], key=f"adjustment:{selected}")
+            adjustment = st.text_input("Price adjustment policy", value="Unknown", max_chars=200, key=f"adjustment:{selected}")
             declared_demo = st.checkbox("This file contains demonstration data", value=True, key=f"demo:{selected}")
             submitted = st.form_submit_button("Validate and load CSV", key="load_csv")
         if submitted:

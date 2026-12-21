@@ -268,3 +268,9 @@ Reviewed the README, project brief, and progress log. EquityLens remains in the 
 - Reject volumes above the largest safely represented browser integer before converting CSV values, preventing silent loss of whole-share precision in charts.
 - Added a boundary regression test and documented the limit. All 59 local tests passed.
 - One focused commit, nine short of the daily target. Next: guided review and selection of a licensed historical data provider.
+
+## 2026-12-21
+
+- CSV imports now reject source and adjustment declarations that conflict with the file metadata. The adjustment field accepts the file's own wording.
+- Updated the example instructions and regression coverage. All 60 local tests passed.
+- One focused commit, nine short of today's target. Next: guided review and selection of a licensed historical data provider.

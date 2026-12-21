@@ -13,7 +13,7 @@ class ExportTests(unittest.TestCase):
 
     def test_roundtrip_keeps_demo_marker_and_values(self):
         raw = export_history(self.history, self.history.frame.tail(5))
-        imported = import_history(raw, INSTRUMENTS[0], "Reimported demo", "Synthetic", is_demo=False)
+        imported = import_history(raw, INSTRUMENTS[0], self.history.source, self.history.adjustment, is_demo=False)
         self.assertTrue(imported.is_demo)
         self.assertEqual(imported.frame.close.tolist(), self.history.frame.close.tail(5).tolist())
         self.assertIn(b"adjustment", raw)
