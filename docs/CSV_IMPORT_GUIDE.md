@@ -54,3 +54,7 @@ The JSON report gives row count, date coverage, zero-volume count, largest calen
 Uploads/accepted history stay in session memory, not Git or the watchlist database; a fresh session may require reimport. This feature sends no files to a stock API or LLM. The watchlist remains local and single-user.
 
 Tests mock only the browser file-picker boundary and exercise the actual form/parser/state/metrics path. Browser file selection, appearance and chart gestures remain separate manual checks.
+
+## Learn the Python behind the checks
+
+See [Understand CSV source checks](CSV_PYTHON_LESSON.md) for a step by step explanation and interview practice.
