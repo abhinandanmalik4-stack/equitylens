@@ -50,7 +50,7 @@ Data availability, refresh frequency, and display rights will depend on the sele
 
 **October 27, 2026: local dashboard and CSV workflow implemented.** Direct real-data-provider integration, trained/evaluated models, document retrieval, AI chat, authentication and deployment are not implemented. Remaining planned features describe the intended direction, not available functionality.
 
-Validation, updated December 21: 60 local automated tests passed for catalogue, data contracts, numeric boundaries, CSV import/export, calendar windows, historical statistics, offline inspection, figures, watchlist persistence, Streamlit interactions and the checked launcher. Recent regression checks cover invalid date/numeric values, full exchange-qualified stock IDs, normalized instrument lookup and NumPy scalar dates. Nonrepresentable returns are explicitly unavailable, not infinite scores. Remote Windows/Linux checks must be checked separately. User screenshots show the dashboard rendering; comprehensive browser interactions and the new VS Code tasks have not been manually verified.
+Validation, updated December 23: 63 local automated tests passed for catalogue, data contracts, numeric boundaries, CSV import/export, calendar windows, historical statistics, offline inspection, figures, watchlist persistence, Streamlit interactions and the checked launcher. Recent regression checks cover invalid date/numeric values, full exchange-qualified stock IDs, normalized instrument lookup and NumPy scalar dates. Nonrepresentable returns are explicitly unavailable, not infinite scores. Remote Windows/Linux checks must be checked separately. User screenshots show the dashboard rendering; comprehensive browser interactions and the new VS Code tasks have not been manually verified.
 
 EquityLens is being developed as a final-year computer science engineering project to build practical skills in full-stack development, data engineering, machine learning, and AI applications. The intended outcome is a working demo with clear architecture, reproducible evaluation, baseline comparisons, and useful documentation.
 
@@ -62,6 +62,7 @@ EquityLens is being developed as a final-year computer science engineering proje
 - [Data contract and demo provenance](docs/DATA_CONTRACT.md)
 - [CSV import guide](docs/CSV_IMPORT_GUIDE.md)
 - [Understand CSV source checks](docs/CSV_PYTHON_LESSON.md)
+- [Learn chronological splitting](docs/CHRONOLOGICAL_SPLIT.md)
 - [Data-provider review](docs/DATA_PROVIDER_REVIEW.md)
 - [Visual eight-week roadmap](docs/assets/equitylens-eight-week-roadmap.png)
 - [Detailed weekly learning and build plan](docs/WEEKLY_ROADMAP.md)

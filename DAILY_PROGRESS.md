@@ -280,3 +280,8 @@ Reviewed the README, project brief, and progress log. EquityLens remains in the 
 - Added a beginner lesson explaining the CSV source and adjustment checks, with an example and interview practice.
 - Updated the project status to reflect the 60 tests passed on December 21. Documentation only; no new test run.
 - One focused commit, nine short of today's target. The next major decision is the historical data source.
+
+## 2026-12-23
+
+- Added a chronological split helper for future forecast experiments, with a beginner explanation. It preserves date order and reserves validation and test observations.
+- Added checks for boundaries, independent copies and unsorted input. All 63 local tests passed. One focused commit, nine short of the daily target.
