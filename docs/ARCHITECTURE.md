@@ -21,6 +21,7 @@ flowchart LR
 - `watchlist.py`: a local SQLite list, using parameterized statements and unique identities.
 - `charts.py`: Plotly price/candlestick, volume and normalized comparison figures.
 - `csv_data.py`: bounded canonical CSV parser with explicit unverified source declarations.
+- `evaluation.py`: validated date-ordered train/validation/test partitions for later forecast work.
 - `exports.py`: labelled exports, dataset identity and spreadsheet-safe metadata.
 - `performance.py`: descriptive historical price horizons and close-based drawdown.
 - `inspect_data.py`: offline command-line structure/coverage inspection.

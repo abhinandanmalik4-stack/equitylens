@@ -27,7 +27,7 @@ Indian stocks first, with US stocks as future scope. Proposed first version: one
 Deliver a working demo, clear architecture, reproducible model evaluation, source-backed chatbot responses, and useful documentation.
 
 ### Current status
-Updated 2026-12-22: the local Streamlit dashboard supports demo charts/comparisons, a persistent watchlist, bounded historical CSV imports, provenance-aware exports, calendar windows, historical price horizons and close-based drawdown. The December 21 local validation passed 60 tests. Built-in data is synthetic; uploaded files remain unverified. No direct market provider, forecast model, AI research integration or deployment is implemented. See [Run and learn](docs/RUN_AND_LEARN.md) and [CSV import](docs/CSV_IMPORT_GUIDE.md).
+Updated 2026-12-24: the local Streamlit dashboard supports demo charts/comparisons, a persistent watchlist, bounded historical CSV imports, provenance-aware exports, calendar windows, historical price horizons and close-based drawdown. The December 23 local validation passed 63 tests. A reusable chronological split helper is available for future forecast experiments. Built-in data is synthetic; uploaded files remain unverified. No direct market provider, forecast model, AI research integration or deployment is implemented. See [Run and learn](docs/RUN_AND_LEARN.md) and [CSV import](docs/CSV_IMPORT_GUIDE.md).
 
 ### Project knowledge
 - Start with [START_HERE.md](START_HERE.md).

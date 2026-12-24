@@ -285,3 +285,9 @@ Reviewed the README, project brief, and progress log. EquityLens remains in the 
 
 - Added a chronological split helper for future forecast experiments, with a beginner explanation. It preserves date order and reserves validation and test observations.
 - Added checks for boundaries, independent copies and unsorted input. All 63 local tests passed. One focused commit, nine short of the daily target.
+
+## 2026-12-24
+
+- Reviewed the forecast split helper and documented it in the architecture and project brief. It only prepares chronological partitions; target definition and evaluation results are still pending.
+- All 63 local tests passed on December 23 after the helper was added. No code changes or new test run today.
+- One focused commit, nine short of today's target.
